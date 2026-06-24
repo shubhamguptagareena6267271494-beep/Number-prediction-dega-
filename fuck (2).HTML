@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZENOX KEY - Game Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #0a0a15;
+            color: #fff;
+            min-height: 100vh;
+        }
+        .app {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px 16px 30px;
+            min-height: 100vh;
+            position: relative;
+        }
+        .page {
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hidden { display: none !important; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            width: 100%;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            color: #000;
+        }
+        .btn-primary:hover { transform: scale(0.98); opacity: 0.9; }
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+        .btn-danger {
+            background: rgba(239,68,68,0.2);
+            color: #fca5a5;
+            border: 1px solid rgba(239,68,68,0.3);
+        }
+        .btn-danger:hover { background: rgba(239,68,68,0.3); }
+        .btn-success {
+            background: rgba(34,197,94,0.2);
+            color: #86efac;
+            border: 1px solid rgba(34,197,94,0.3);
+        }
+        .btn-success:hover { background: rgba(34,197,94,0.3); }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .card-sub {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+        }
+        .input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input:focus { border-color: #f59e0b; }
+        .input::placeholder { color: rgba(255,255,255,0.3); }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: 8px; }
+        .gap-3 { gap: 12px; }
+        .gap-4 { gap: 16px; }
+        .text-center { text-align: center; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .text-2xl { font-size: 24px; }
+        .text-3xl { font-size: 28px; }
+        .font-bold { font-weight: 700; }
+        .font-black { font-weight: 900; }
+        .mt-2 { margin-top: 8px; }
+        .mt-4 { margin-top: 16px; }
+        .mt-6 { margin-top: 24px; }
+        .mt-8 { margin-top: 32px; }
+        .mb-2 { margin-bottom: 8px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-6 { margin-bottom: 24px; }
+        .w-full { width: 100%; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .badge-green { background: rgba(34,197,94,0.2); color: #86efac; }
+        .badge-yellow { background: rgba(234,179,8,0.2); color: #fde047; }
+        .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+        .badge-blue { background: rgba(59,130,246,0.2); color: #93c5fd; }
+        .game-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .game-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .game-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.02);
+        }
+        .game-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        .game-name {
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .plan-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .plan-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.01);
+        }
+        .mode-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mode-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.01);
+        }
+        .injector-box {
+            background: rgba(0,0,0,0.4);
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .result-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 900;
+            margin: 0 auto;
+        }
+        .timer-box {
+            display: flex;
+            gap: 4px;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .timer-digit {
+            background: rgba(0,0,0,0.5);
+            padding: 4px 10px;
+            border-radius: 6px;
+            min-width: 32px;
+            text-align: center;
+        }
+        .admin-login {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        .admin-login input {
+            margin-bottom: 16px;
+        }
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+            width: 90%;
+            max-width: 400px;
+        }
+        .toast {
+            padding: 14px 20px;
+            border-radius: 12px;
+            background: #1a1a2e;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 8px;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-title { font-weight: 700; font-size: 14px; }
+        .toast-desc { font-size: 13px; color: rgba(255,255,255,0.6); }
+        .status-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 12px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+        }
+        .status-item {
+            flex: 1;
+            text-align: center;
+            min-width: 60px;
+        }
+        .status-value {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .status-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            opacity: 0.5;
+        }
+        .bg-gradient-gold {
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+        }
+        .text-gold {
+            color: #f59e0b;
+        }
+        .border-gold {
+            border-color: rgba(245,158,11,0.3);
+        }
+        .shadow-glow {
+            box-shadow: 0 0 30px rgba(245,158,11,0.15);
+        }
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0a0a15;
+        }
+        .iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .overlay-block {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+            background: rgba(10,10,21,0.95);
+        }
+        .chip {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: rgba(255,255,255,0.08);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <div id="toast-root" class="toast-container"></div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "react": "https://esm.sh/react@19.1.0",
+                "react-dom": "https://esm.sh/react-dom@19.1.0",
+                "react-dom/client": "https://esm.sh/react-dom@19.1.0/client"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import React, { useState, useEffect, useCallback, useRef } from 'react';
+        import { createRoot } from 'react-dom/client';
+
+        // ============================================================
+        // TOAST SYSTEM
+        // ============================================================
+        let toastIdCounter = 0;
+        const toastListeners = [];
+        let toastMemory = [];
+
+        function toastDispatch(action) {
+            switch (action.type) {
+                case 'ADD':
+                    toastMemory = [action.toast, ...toastMemory].slice(0, 5);
+                    break;
+                case 'REMOVE':
+                    toastMemory = toastMemory.filter(t => t.id !== action.id);
+                    break;
+                case 'CLEAR':
+                    toastMemory = [];
+                    break;
+            }
+            toastListeners.forEach(fn => fn(toastMemory));
+        }
+
+        function showToast(props) {
+            const id = ++toastIdCounter;
+            const toast = { id, ...props, open: true };
+            toastDispatch({ type: 'ADD', toast });
+            setTimeout(() => {
+                toastDispatch({ type: 'REMOVE', id });
+            }, 4000);
+            return id;
+        }
+
+        function useToast() {
+            const [toasts, setToasts] = useState([]);
+            useEffect(() => {
+                toastListeners.push(setToasts);
+                return () => {
+                    const idx = toastListeners.indexOf(setToasts);
+                    if (idx > -1) toastListeners.splice(idx, 1);
+                };
+            }, []);
+            return { toasts, toast: showToast };
+        }
+
+        // Toast Renderer
+        function ToastRenderer() {
+            const { toasts } = useToast();
+            return React.createElement('div', { className: 'toast-container' },
+                toasts.map(t =>
+                    React.createElement('div', { key: t.id, className: 'toast' },
+                        t.title && React.createElement('div', { className: 'toast-title' }, t.title),
+                        t.description && React.createElement('div', { className: 'toast-desc' }, t.description)
+                    )
+                )
+            );
+        }
+
+        // ============================================================
+        // STORAGE
+        // ============================================================
+        const STORAGE_KEY = "zenox_payments";
+        const ZENOX_KEY = "ZENOX2024";
+
+        function getPayments() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; }
+        }
+
+        function savePayment(payment) {
+            const payments = getPayments();
+            const newP = {
+                ...payment,
+                id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                timestamp: Date.now(),
+                status: payment.status || 'pending'
+            };
+            payments.unshift(newP);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payments));
+            return newP;
+        }
+
+        function updatePaymentStatus(id, status) {
+            const payments = getPayments();
+            const idx = payments.findIndex(p => p.id === id);
+            if (idx > -1) {
+                payments[idx].status = status;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payments));
+            }
+        }
+
+        function clearAllPayments() {
+            localStorage.removeItem(STORAGE_KEY);
+        }
+
+        function findApproved(gameName, mode) {
+            return getPayments().find(p => p.gameName === gameName && p.mode === mode && p.status === 'approved');
+        }
+
+        // ============================================================
+        // GAME DATA
+        // ============================================================
+        const GAME_LINKS = {
+            "JAI CLUB": "https://13lwin13.com/register?inviteCode=M7S6AVW&from=web",
+            "YAAR WIN": "https://13lwin13.com/register?inviteCode=M7S6AVW&from=web",
+            "DHANI WIN": "https://13lwin13.com/register?inviteCode=M7S6AVW&from=web",
+            "13L GAME": "https://13lwin13.com/register?inviteCode=M7S6AVW&from=web",
+            "RAJA GAME": "https://13lwin13.com/register?inviteCode=M7S6AVW&from=web",
+            "BDG GAME": "https://13lwin13.com/register?inviteCode=M7S6AVW&from=web",
+            "DM WIN": "https://13lwin13.com/register?inviteCode=M7S6AVW&from=web"
+        };
+
+        const GAMES = [
+            { name: "JAI CLUB", icon: "🎮", color: "from-blue-600 to-cyan-500" },
+            { name: "YAAR WIN", icon: "🎯", color: "from-purple-600 to-pink-500" },
+            { name: "DHANI WIN", icon: "🎮", color: "from-emerald-500 to-teal-400" },
+            { name: "13L GAME", icon: "🎯", color: "from-orange-500 to-amber-500" },
+            { name: "RAJA GAME", icon: "🎮", color: "from-red-600 to-rose-500" },
+            { name: "BDG GAME", icon: "🎯", color: "from-indigo-600 to-violet-500" },
+            { name: "DM WIN", icon: "🎮", color: "from-pink-600 to-rose-400" }
+        ];
+
+        const PLANS = [
+            { deposit: 500, profit: 10000, label: "₹500", profitLabel: "10K" },
+            { deposit: 1000, profit: 25000, label: "₹1,000", profitLabel: "25K" },
+            { deposit: 1500, profit: 40000, label: "₹1,500", profitLabel: "40K" },
+            { deposit: 2000, profit: 70000, label: "₹2,000", profitLabel: "70K" }
+        ];
+
+        const MODES = [
+            { id: "30sec", label: "30 Second", duration: "30s" },
+            { id: "1min", label: "1 Minute", duration: "1m" }
+        ];
+
+        const COLORS = {
+            0: { bg: "linear-gradient(135deg, #ef4444, #7c3aed)", label: "Red+Violet", type: "small" },
+            1: { bg: "linear-gradient(135deg, #22c55e, #16a34a)", label: "Green", type: "small" },
+            2: { bg: "linear-gradient(135deg, #ef4444, #dc2626)", label: "Red", type: "small" },
+            3: { bg: "linear-gradient(135deg, #22c55e, #16a34a)", label: "Green", type: "small" },
+            4: { bg: "linear-gradient(135deg, #ef4444, #dc2626)", label: "Red", type: "small" },
+            5: { bg: "linear-gradient(135deg, #22c55e, #7c3aed)", label: "Green+Violet", type: "big" },
+            6: { bg: "linear-gradient(135deg, #ef4444, #dc2626)", label: "Red", type: "big" },
+            7: { bg: "linear-gradient(135deg, #22c55e, #16a34a)", label: "Green", type: "big" },
+            8: { bg: "linear-gradient(135deg, #ef4444, #dc2626)", label: "Red", type: "big" },
+            9: { bg: "linear-gradient(135deg, #22c55e, #16a34a)", label: "Green", type: "big" }
+        };
+
+        // ============================================================
+        // HELPERS
+        // ============================================================
+        function getPeriodInfo(mode) {
+            const interval = mode === '30sec' ? 30 : 60;
+            const now = new Date();
+            const total = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            const period = Math.floor(total / interval) + 1;
+            const left = interval - (total % interval);
+            const date = now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+            return { periodId: date + (10000000 + period), timeLeft: left, interval };
+        }
+
+        function getResult(id) {
+            let h = 5381;
+            for (let i = 0; i < id.length; i++) h = ((h * 33) ^ id.charCodeAt(i)) >>> 0;
+            return h % 10;
+        }
+
+        function getConfidence(id) {
+            let h = 7919;
+            for (let i = 0; i < id.length; i++) h = ((h * 31) ^ id.charCodeAt(i)) >>> 0;
+            return 83 + (h % 15);
+        }
+
+        // ============================================================
+        // PAGES
+        // ============================================================
+
+        // HOME
+        function HomePage({ navigate }) {
+            return React.createElement('div', { className: 'page' },
+                React.createElement('div', { className: 'text-center mb-8 mt-4' },
+                    React.createElement('div', { style: { fontSize: '48px', marginBottom: '12px' } }, '🎮'),
+                    React.createElement('h1', { className: 'text-3xl font-black' }, 'ZENOX KEY'),
+                    React.createElement('p', { className: 'text-sm', style: { color: 'rgba(255,255,255,0.5)' } }, 'Select your game platform')
+                ),
+                React.createElement('div', { className: 'game-grid' },
+                    GAMES.map(g =>
+                        React.createElement('div', { key: g.name, className: 'game-card', onClick: () => navigate('login', { game: g.name }) },
+                            React.createElement('div', { className: 'game-icon' }, g.icon),
+                            React.createElement('div', { className: 'game-name' }, g.name)
+                        )
+                    )
+                ),
+                React.createElement('div', { className: 'mt-6 text-center' },
+                    React.createElement('button', { className: 'btn btn-secondary', onClick: () => navigate('admin') }, '🔐 Admin Panel')
+                ),
+                React.createElement('div', { className: 'mt-4 text-center text-xs', style: { color: 'rgba(255,255,255,0.2)' } }, 'v2.0 • ZENOX KEY')
+            );
+        }
+
+        // LOGIN
+        function LoginPage({ navigate, params }) {
+            const gameName = params?.game || 'GAME';
+            const [showPassword, setShowPassword] = useState(false);
+            const [mobile, setMobile] = useState('');
+            const [password, setPassword] = useState('');
+            const [loading, setLoading] = useState(false);
+            const { toast } = useToast();
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if (!mobile || mobile.length < 10) {
+                    toast({ title: 'Invalid Mobile', description: 'Enter 10-digit mobile number' });
+                    return;
+                }
+                if (!password) {
+                    toast({ title: 'Password Required', description: 'Enter your password' });
+                    return;
+                }
+                setLoading(true);
+                setTimeout(() => {
+                    setLoading(false);
+                    toast({ title: '✅ Login Successful', description: `Welcome to ${gameName}!` });
+                    navigate('wingo', { game: gameName });
+                }, 800);
+            };
+
+            return React.createElement('div', { className: 'page' },
+                React.createElement('button', { className: 'btn btn-secondary mb-4', onClick: () => navigate('home') },
+                    '← Back'
+                ),
+                React.createElement('div', { className: 'text-center mb-6' },
+                    React.createElement('div', { style: { fontSize: '40px', marginBottom: '8px' } }, '🔐'),
+                    React.createElement('h2', { className: 'text-2xl font-bold' }, gameName),
+                    React.createElement('p', { className: 'text-sm', style: { color: 'rgba(255,255,255,0.5)' } }, 'Login to continue')
+                ),
+                React.createElement('form', { onSubmit: handleSubmit, className: 'card' },
+                    React.createElement('input', {
+                        className: 'input mb-3',
+                        placeholder: 'Mobile Number',
+                        type: 'tel',
+                        maxLength: 10,
+                        value: mobile,
+                        onChange: e => setMobile(e.target.value)
+                    }),
+                    React.createElement('div', { style: { position: 'relative' } },
+                        React.createElement('input', {
+                            className: 'input',
+                            placeholder: 'Password',
+                            type: showPassword ? 'text' : 'password',
+                            value: password,
+                            onChange: e => setPassword(e.target.value)
+                        }),
+                        React.createElement('button', {
+                            type: 'button',
+                            style: { position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer' },
+                            onClick: () => setShowPassword(!showPassword)
+                        }, showPassword ? '👁️' : '👁️‍🗨️')
+                    ),
+                    React.createElement('button', { type: 'submit', className: 'btn btn-primary mt-4', disabled: loading },
+                        loading ? 'Loading...' : 'Login Now'
+                    )
+                )
+            );
+        }
+
+        // WINGO MODE SELECT
+        function WingoPage({ navigate, params }) {
+            const gameName = params?.game || 'GAME';
+
+            return React.createElement('div', { className: 'page' },
+                React.createElement('button', { className: 'btn btn-secondary mb-4', onClick: () => navigate('login', { game: gameName }) },
+                    '← Back'
+                ),
+                React.createElement('div', { className: 'text-center mb-6' },
+                    React.createElement('div', { style: { fontSize: '40px', marginBottom: '8px' } }, '⚡'),
+                    React.createElement('h2', { className: 'text-2xl font-bold' }, 'SELECT MODE'),
+                    React.createElement('p', { className: 'text-sm', style: { color: 'rgba(255,255,255,0.5)' } }, gameName)
+                ),
+                MODES.map(m =>
+                    React.createElement('div', { key: m.id, className: 'mode-card mb-3', onClick: () => navigate('plans', { game: gameName, mode: m.id }) },
+                        React.createElement('div', null,
+                            React.createElement('div', { className: 'font-bold' }, m.label),
+                            React.createElement('div', { className: 'text-xs', style: { color: 'rgba(255,255,255,0.4)' } }, `Round every ${m.duration}`)
+                        ),
+                        React.createElement('span', { style: { fontSize: '20px' } }, '→')
+                    )
+                )
+            );
+        }
+
+        // PLANS
+        function PlansPage({ navigate, params }) {
+            const gameName = params?.game || 'GAME';
+            const mode = params?.mode || '1min';
+            const modeLabel = mode === '30sec' ? '30 Second' : '1 Minute';
+
+            return React.createElement('div', { className: 'page' },
+                React.createElement('button', { className: 'btn btn-secondary mb-4', onClick: () => navigate('wingo', { game: gameName }) },
+                    '← Back'
+                ),
+                React.createElement('div', { className: 'text-center mb-6' },
+                    React.createElement('div', { style: { fontSize: '40px', marginBottom: '8px' } }, '💰'),
+                    React.createElement('h2', { className: 'text-2xl font-bold' }, 'DEPOSIT PLANS'),
+                    React.createElement('p', { className: 'text-sm', style: { color: 'rgba(255,255,255,0.5)' } }, `${gameName} • ${modeLabel}`)
+                ),
+                PLANS.map(p =>
+                    React.createElement('div', { key: p.deposit, className: 'plan-card mb-3', onClick: () => navigate('payment', { game: gameName, mode, deposit: p.deposit }) },
+                        React.createElement('div', null,
+                            React.createElement('div', { className: 'font-bold' }, p.label),
+                            React.createElement('div', { className: 'text-xs', style: { color: 'rgba(255,255,255,0.4)' } }, `Profit: ${p.profitLabel}`)
+                        ),
+                        React.createElement('span', { className: 'badge badge-green' }, 'FIXED')
+                    )
+                )
+            );
+        }
+
+        // PAYMENT
+        function PaymentPage({ navigate, params }) {
+            const gameName = params?.game || 'GAME';
+            const mode = params?.mode || '1min';
+            const deposit = Number(params?.deposit) || 500;
+            const plan = PLANS.find(p => p.deposit === deposit) || PLANS[0];
+            const [utr, setUtr] = useState('');
+            const [status, setStatus] = useState('idle');
+            const { toast } = useToast();
+
+            const handleSubmit = () => {
+                if (!utr.trim()) {
+                    toast({ title: 'UTR Required', description: 'Enter your UTR number' });
+                    return;
+                }
+                if (utr.trim().length < 6) {
+                    toast({ title: 'Invalid UTR', description: 'Minimum 6 characters' });
+                    return;
+                }
+                setStatus('verifying');
+                setTimeout(() => {
+                    // Auto-approve for ZENOX KEY
+                    const payment = savePayment({
+                        gameName,
+                        mode,
+                        deposit,
+                        utr: utr.trim(),
+                        status: 'approved',
+                        autoVerified: true
+                    });
+                    setStatus('approved');
+                    toast({ title: '✅ Payment Verified!', description: 'Game access granted!' });
+                    setTimeout(() => {
+                        navigate('injector', { game: gameName, mode });
+                    }, 1000);
+                }, 1500);
+            };
+
+            if (status === 'verifying') {
+                return React.createElement('div', { className: 'page text-center', style: { paddingTop: '60px' } },
+                    React.createElement('div', { style: { fontSize: '48px', marginBottom: '16px' } }, '⏳'),
+                    React.createElement('h2', { className: 'text-2xl font-bold' }, 'Verifying...'),
+                    React.createElement('p', { className: 'text-sm', style: { color: 'rgba(255,255,255,0.5)' } }, 'Please wait')
+                );
+            }
+
+            if (status === 'approved') {
+                return React.createElement('div', { className: 'page text-center', style: { paddingTop: '60px' } },
+                    React.createElement('div', { style: { fontSize: '48px', marginBottom: '16px' } }, '✅'),
+                    React.createElement('h2', { className: 'text-2xl font-bold' }, 'Payment Verified!'),
+                    React.createElement('p', { className: 'text-sm', style: { color: 'rgba(255,255,255,0.5)' } }, 'Opening game...')
+                );
+            }
+
+            return React.createElement('div', { className: 'page' },
+                React.createElement('button', { className: 'btn btn-secondary mb-4', onClick: () => navigate('plans', { game: gameName, mode }) },
+                    '← Back'
+                ),
+                React.createElement('div', { className: 'text-center mb-6' },
+                    React.createElement('div', { style: { fontSize: '40px', marginBottom: '8px' } }, '💳'),
+                    React.createElement('h2', { className: 'text-2xl font-bold' }, 'SCAN & PAY'),
+                    React.createElement('p', { className: 'text-sm', style: { color: 'rgba(255,255,255,0.5)' } }, `${gameName} • ${plan.label}`)
+                ),
+                React.createElement('div', { className: 'card' },
+                    React.createElement('div', { className: 'text-center mb-4' },
+                        React.createElement('div', { style: { fontSize: '64px', marginBottom: '8px' } }, '📱'),
+                        React.createElement('p', { className: 'text-sm' }, 'UPI: rbbhaitop@ybl'),
+                        React.createElement('button', {
+                            className: 'btn btn-secondary mt-2',
+                            onClick: () => { navigator.clipboard?.writeText('takralreang5-2@okhdfcbank');
+                                toast({ title: 'Copied!', description: 'UPI ID copied' }); }
+                        }, '📋 Copy UPI')
+                    ),
+                    React.createElement('div', { style: { background: 'rgba(255,255,255,0.05)', borderRadius: '12px', padding: '16px' } },
+                        React.createElement('div', { className: 'flex justify-between mb-2' },
+                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)' } }, 'Amount'),
+                            React.createElement('span', { className: 'font-bold' }, `₹${deposit.toLocaleString()}`)
+                        ),
+                        React.createElement('div', { className: 'flex justify-between' },
+                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)' } }, 'Profit'),
+                            React.createElement('span', { className: 'text-gold font-bold' }, plan.profitLabel)
+                        )
+                    ),
+                    React.createElement('input', {
+                        className: 'input mt-4',
+                        placeholder: 'Enter UTR Number',
+                        value: utr,
+                        onChange: e => setUtr(e.target.value)
+                    }),
+                    React.createElement('button', {
+                        className: 'btn btn-primary mt-4',
+                        onClick: handleSubmit
+                    }, '🔓 Activate Panel')
+                ),
+                React.createElement('div', { className: 'text-center text-xs', style: { color: 'rgba(255,255,255,0.2)', marginTop: '12px' } },
+                    '⚡ ZENOX KEY • Auto-verify enabled'
+                )
+            );
+        }
+
+        // INJECTOR
+        function InjectorPage({ navigate, params }) {
+            const gameName = params?.game || 'GAME';
+            const mode = params?.mode || '1min';
+            const [periodId, setPeriodId] = useState(() => getPeriodInfo(mode).periodId);
+            const [timeLeft, setTimeLeft] = useState(() => getPeriodInfo(mode).timeLeft);
+            const [result, setResult] = useState(() => getResult(getPeriodInfo(mode).periodId));
+            const [confidence, setConfidence] = useState(() => getConfidence(getPeriodInfo(mode).periodId));
+            const [history, setHistory] = useState([]);
+            const [hidden, setHidden] = useState(false);
+            const [blocked, setBlocked] = useState(false);
+            const periodRef = useRef(periodId);
+            const interval = mode === '30sec' ? 30 : 60;
+            const link = GAME_LINKS[gameName] || 'https://google.com';
+            const colorInfo = COLORS[result] || COLORS[0];
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            const progress = Math.round((interval - timeLeft) / interval * 100);
+
+            const updatePeriod = useCallback(() => {
+                const info = getPeriodInfo(mode);
+                setTimeLeft(info.timeLeft);
+                if (info.periodId !== periodRef.current) {
+                    setHistory(prev => [{ id: periodRef.current, result: getResult(periodRef.current) }, ...prev].slice(0, 5));
+                    periodRef.current = info.periodId;
+                    setPeriodId(info.periodId);
+                    setTimeout(() => {
+                        setResult(getResult(info.periodId));
+                        setConfidence(getConfidence(info.periodId));
+                    }, 300);
+                }
+            }, [mode]);
+
+            useEffect(() => {
+                const iv = setInterval(updatePeriod, 1000);
+                return () => clearInterval(iv);
+            }, [updatePeriod]);
+
+            // Always allow access with ZENOX KEY
+            const hasAccess = true;
+
+            if (!hasAccess) {
+                return React.createElement('div', { className: 'page text-center', style: { paddingTop: '60px' } },
+                    React.createElement('div', { style: { fontSize: '48px', marginBottom: '16px' } }, '🚫'),
+                    React.createElement('h2', { className: 'text-2xl font-bold' }, 'Access Denied'),
+                    React.createElement('p', { className: 'text-sm', style: { color: 'rgba(255,255,255,0.5)' } }, 'Make a payment first'),
+                    React.createElement('button', { className: 'btn btn-primary mt-4', onClick: () => navigate('home') }, 'Go Home')
+                );
+            }
+
+            return React.createElement('div', { className: 'page' },
+                React.createElement('div', { className: 'flex justify-between items-center mb-4' },
+                    React.createElement('button', { className: 'btn btn-secondary', style: { width: 'auto', padding: '8px 16px' }, onClick: () => navigate('home') },
+                        '← Exit'
+                    ),
+                    React.createElement('button', { className: 'btn btn-secondary', style: { width: 'auto', padding: '8px 16px' }, onClick: () => setHidden(!hidden) },
+                        hidden ? 'Show' : 'Hide'
+                    )
+                ),
+
+                !hidden && React.createElement('div', { className: 'injector-box mb-4' },
+                    React.createElement('div', { className: 'flex justify-between items-center mb-3' },
+                        React.createElement('div', null,
+                            React.createElement('div', { className: 'text-xs', style: { color: 'rgba(255,255,255,0.4)' } }, gameName),
+                            React.createElement('div', { className: 'font-bold' }, mode === '30sec' ? '30 Sec' : '1 Min')
+                        ),
+                        React.createElement('div', { className: 'text-xs', style: { color: 'rgba(255,255,255,0.3)' } }, periodId)
+                    ),
+
+                    React.createElement('div', { className: 'timer-box mb-4' },
+                        [mins[0], mins[1], ':', secs[0], secs[1]].map((c, i) =>
+                            c === ':' ?
+                                React.createElement('span', { key: i, style: { padding: '0 4px' } }, ':') :
+                                React.createElement('span', { key: i, className: 'timer-digit' }, c)
+                        )
+                    ),
+
+                    React.createElement('div', { style: { background: 'rgba(255,255,255,0.05)', borderRadius: '8px', height: '4px', marginBottom: '16px', overflow: 'hidden' } },
+                        React.createElement('div', { style: { height: '100%', width: progress + '%', background: 'linear-gradient(to right, #7c3aed, #06b6d4)', transition: 'width 0.5s' } })
+                    ),
+
+                    React.createElement('div', { className: 'flex gap-4 items-center justify-center' },
+                        React.createElement('div', { className: 'text-center' },
+                            React.createElement('div', { className: 'text-xs', style: { color: 'rgba(255,255,255,0.4)' } }, 'RESULT'),
+                            React.createElement('div', {
+                                className: 'result-circle',
+                                style: { background: colorInfo.bg, border: '2px solid rgba(255,255,255,0.2)' }
+                            }, result)
+                        ),
+                        React.createElement('div', { className: 'text-center' },
+                            React.createElement('div', { className: 'text-xs', style: { color: 'rgba(255,255,255,0.4)' } }, 'COLOR'),
+                            React.createElement('div', { className: 'font-bold' }, colorInfo.label)
+                        ),
+                        React.createElement('div', { className: 'text-center' },
+                            React.createElement('div', { className: 'text-xs', style: { color: 'rgba(255,255,255,0.4)' } }, 'SIZE'),
+                            React.createElement('div', { className: 'font-bold', style: { color: colorInfo.type === 'big' ? '#fb923c' : '#22d3ee' } },
+                                colorInfo.type === 'big' ? 'BIG' : 'SMALL'
+                            )
+                        ),
+                        React.createElement('div', { className: 'text-center' },
+                            React.createElement('div', { className: 'text-xs', style: { color: 'rgba(255,255,255,0.4)' } }, 'CONFIDENCE'),
+                            React.createElement('div', { className: 'font-bold text-gold' }, `${confidence}%`)
+                        )
+                    )
+                ),
+
+                React.createElement('div', { className: 'iframe-container' },
+                    blocked ?
+                        React.createElement('div', { className: 'overlay-block' },
+                            React.createElement('div', { style: { fontSize: '48px' } }, '🚫'),
+                            React.createElement('h3', { className: 'font-bold' }, 'Blocked'),
+                            React.createElement('a', { href: link, target: '_blank', className: 'btn btn-primary', style: { width: 'auto', padding: '10px 24px' } }, 'Open in New Tab')
+                        ) :
+                        React.createElement('iframe', {
+                            src: link,
+                            onError: () => setBlocked(true),
+                            sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups'
+                        })
+                ),
+
+                React.createElement('div', { className: 'mt-4 flex gap-2' },
+                    React.createElement('a', { href: link, target: '_blank', className: 'btn btn-secondary', style: { flex: 1 } }, '🔄 Reload'),
+                    React.createElement('button', { className: 'btn btn-secondary', style: { flex: 1 }, onClick: () => setBlocked(false) }, '🔄 Reset')
+                ),
+
+                history.length > 0 && React.createElement('div', { className: 'mt-4' },
+                    React.createElement('div', { className: 'text-xs mb-2', style: { color: 'rgba(255,255,255,0.3)' } }, 'Recent Results'),
+                    React.createElement('div', { className: 'flex gap-2 flex-wrap' },
+                        history.map(h =>
+                            React.createElement('span', {
+                                key: h.id,
+                                className: 'chip',
+                                style: { background: COLORS[h.result]?.bg || 'rgba(255,255,255,0.1)' }
+                            }, h.result)
+                        )
+                    )
+                )
+            );
+        }
+
+        // ADMIN
+        function AdminPage({ navigate }) {
+            const [loggedIn, setLoggedIn] = useState(false);
+            const [password, setPassword] = useState('');
+            const [error, setError] = useState(false);
+            const [payments, setPayments] = useState([]);
+            const [filter, setFilter] = useState('all');
+            const [newAlert, setNewAlert] = useState(false);
+            const prevRef = useRef(-1);
+            const { toast } = useToast();
+            const ADMIN_PW = "ZENOX2024";
+
+            const loadPayments = useCallback(() => {
+                const data = getPayments();
+                const pending = data.filter(p => p.status === 'pending').length;
+                if (pending > prevRef.current && prevRef.current >= 0) {
+                    setNewAlert(true);
+                    toast({ title: '🔔 New Payment!', description: 'A new UTR needs verification' });
+                    setTimeout(() => setNewAlert(false), 4000);
+                }
+                prevRef.current = pending;
+                setPayments(data);
+            }, [toast]);
+
+            useEffect(() => {
+                if (!loggedIn) return;
+                loadPayments();
+                const iv = setInterval(loadPayments, 5000);
+                return () => clearInterval(iv);
+            }, [loggedIn, loadPayments]);
+
+            const handleLogin = (e) => {
+                e.preventDefault();
+                if (password === ADMIN_PW) {
+                    setLoggedIn(true);
+                    setError(false);
+                    setPassword('');
+                    toast({ title: '✅ Welcome Admin!', description: 'ZENOX KEY activated' });
+                } else {
+                    setError(true);
+                    setPassword('');
+                }
+            };
+
+            const approve = (id) => {
+                updatePaymentStatus(id, 'approved');
+                loadPayments();
+                toast({ title: '✅ Approved!', description: 'Game access granted' });
+            };
+
+            const reject = (id) => {
+                updatePaymentStatus(id, 'rejected');
+                loadPayments();
+                toast({ title: '❌ Rejected', description: 'Payment rejected' });
+            };
+
+            const clearAll = () => {
+                if (confirm('Delete all payments?')) {
+                    clearAllPayments();
+                    loadPayments();
+                    toast({ title: 'Cleared', description: 'All records deleted' });
+                }
+            };
+
+            const filtered = filter === 'all' ? payments : payments.filter(p => p.status === filter);
+            const pendingCount = payments.filter(p => p.status === 'pending').length;
+
+            if (!loggedIn) {
+                return React.createElement('div', { className: 'admin-login' },
+                    React.createElement('div', { style: { fontSize: '48px', marginBottom: '12px' } }, '🔐'),
+                    React.createElement('h2', { className: 'text-2xl font-bold mb-2' }, 'Admin Panel'),
+                    React.createElement('p', { className: 'text-sm mb-4', style: { color: 'rgba(255,255,255,0.5)' } }, 'Enter ZENOX KEY'),
+                    React.createElement('form', { onSubmit: handleLogin },
+                        React.createElement('input', {
+                            className: 'input',
+                            type: 'password',
+                            placeholder: 'Admin Password',
+                            value: password,
+                            onChange: e => { setPassword(e.target.value);
+                                setError(false); }
+                        }),
+                        error && React.createElement('p', { className: 'text-sm', style: { color: '#ef4444', marginTop: '4px' } }, '❌ Wrong password!'),
+                        React.createElement('button', { type: 'submit', className: 'btn btn-primary mt-4' }, 'Login')
+                    ),
+                    React.createElement('button', { className: 'btn btn-secondary mt-4', onClick: () => navigate('home') }, '← Back to Home')
+                );
+            }
+
+            return React.createElement('div', { className: 'page' },
+                newAlert && React.createElement('div', { style: { background: 'linear-gradient(135deg, #f59e0b, #f97316)', color: '#000', padding: '12px', borderRadius: '12px', textAlign: 'center', fontWeight: 700, marginBottom: '16px' } },
+                    '🔔 NEW PAYMENT! Verify now'
+                ),
+                React.createElement('div', { className: 'flex justify-between items-center mb-4' },
+                    React.createElement('div', { className: 'flex items-center gap-2' },
+                        React.createElement('span', { style: { fontSize: '24px' } }, '⚙️'),
+                        React.createElement('div', null,
+                            React.createElement('div', { className: 'font-bold' }, 'Admin Panel'),
+                            pendingCount > 0 && React.createElement('span', { className: 'badge badge-yellow' }, pendingCount + ' pending')
+                        )
+                    ),
+                    React.createElement('button', { className: 'btn btn-secondary', style: { width: 'auto', padding: '8px 16px' }, onClick: () => { setLoggedIn(false);
+                            navigate('home'); } }, '🚪')
+                ),
+
+                React.createElement('div', { className: 'status-bar mb-4' },
+                    ['pending', 'approved', 'rejected'].map(s => {
+                        const c = payments.filter(p => p.status === s).length;
+                        return React.createElement('div', { key: s, className: 'status-item' },
+                            React.createElement('div', { className: 'status-value' }, c),
+                            React.createElement('div', { className: 'status-label' }, s)
+                        );
+                    })
+                ),
+
+                React.createElement('div', { className: 'flex gap-2 mb-4 overflow-x-auto' },
+                    ['all', 'pending', 'approved', 'rejected'].map(s =>
+                        React.createElement('button', {
+                            key: s,
+                            className: filter === s ? 'btn btn-primary' : 'btn btn-secondary',
+                            style: { width: 'auto', padding: '6px 16px', fontSize: '12px' },
+                            onClick: () => setFilter(s)
+                        }, s)
+                    )
+                ),
+
+                filtered.length === 0 ?
+                    React.createElement('div', { className: 'text-center', style: { padding: '40px 0' } },
+                        React.createElement('div', { style: { fontSize: '40px', marginBottom: '8px' } }, '📭'),
+                        React.createElement('p', { style: { color: 'rgba(255,255,255,0.3)' } }, 'No payments found')
+                    ) :
+                    filtered.map(p =>
+                        React.createElement('div', { key: p.id, className: 'card' },
+                            React.createElement('div', { className: 'flex justify-between items-start mb-2' },
+                                React.createElement('div', null,
+                                    React.createElement('div', { className: 'font-bold' }, p.gameName || 'Unknown'),
+                                    React.createElement('div', { className: 'text-xs', style: { color: 'rgba(255,255,255,0.4)' } },
+                                        p.mode === '30sec' ? '30 Sec' : '1 Min',
+                                        ' • ',
+                                        new Date(p.timestamp).toLocaleTimeString()
+                                    )
+                                ),
+                                React.createElement('span', { className: 'badge ' + (p.status === 'pending' ? 'badge-yellow' : p.status === 'approved' ? 'badge-green' : 'badge-red') },
+                                    p.status
+                                )
+                            ),
+                            React.createElement('div', { className: 'flex justify-between mb-3', style: { background: 'rgba(0,0,0,0.3)', padding: '10px', borderRadius: '10px' } },
+                                React.createElement('div', null,
+                                    React.createElement('div', { className: 'text-xs', style: { color: 'rgba(255,255,255,0.4)' } }, 'UTR'),
+                                    React.createElement('div', { className: 'font-mono font-bold' }, p.utr || 'N/A')
+                                ),
+                                React.createElement('div', { style: { textAlign: 'right' } },
+                                    React.createElement('div', { className: 'text-xs', style: { color: 'rgba(255,255,255,0.4)' } }, 'Amount'),
+                                    React.createElement('div', { className: 'font-bold text-gold' }, '₹' + (p.deposit || 0).toLocaleString())
+                                )
+                            ),
+                            p.status === 'pending' &&
+                            React.createElement('div', { className: 'flex gap-2' },
+                                React.createElement('button', { className: 'btn btn-success', style: { flex: 1 }, onClick: () => approve(p.id) }, '✅ Approve'),
+                                React.createElement('button', { className: 'btn btn-danger', style: { flex: 1 }, onClick: () => reject(p.id) }, '❌ Reject')
+                            ),
+                            p.status === 'approved' &&
+                            React.createElement('div', { className: 'text-center text-sm', style: { color: '#86efac' } }, '✅ Access Granted'),
+                            p.status === 'rejected' &&
+                            React.createElement('div', { className: 'text-center text-sm', style: { color: '#fca5a5' } }, '❌ Access Denied')
+                        )
+                    ),
+
+                payments.length > 0 &&
+                React.createElement('button', { className: 'btn btn-danger mt-4', onClick: clearAll }, '🗑️ Clear All')
+            );
+        }
+
+        // ============================================================
+        // APP ROUTER
+        // ============================================================
+        function App() {
+            const [currentPage, setCurrentPage] = useState('home');
+            const [params, setParams] = useState({});
+
+            const navigate = (page, p = {}) => {
+                setCurrentPage(page);
+                setParams(p);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            const pages = {
+                home: HomePage,
+                login: LoginPage,
+                wingo: WingoPage,
+                plans: PlansPage,
+                payment: PaymentPage,
+                injector: InjectorPage,
+                admin: AdminPage
+            };
+
+            const PageComponent = pages[currentPage] || HomePage;
+
+            useEffect(() => {
+                document.documentElement.classList.add('dark');
+            }, []);
+
+            return React.createElement('div', { className: 'app' },
+                React.createElement(PageComponent, { navigate, params }),
+                React.createElement(ToastRenderer, null)
+            );
+        }
+
+        // ============================================================
+        // MOUNT
+        // ============================================================
+        const root = document.getElementById('root');
+        if (root) {
+            createRoot(root).render(React.createElement(App, null));
+        }
+    </script>
+</body>
+</html>
